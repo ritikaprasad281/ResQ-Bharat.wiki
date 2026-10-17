@@ -1,4 +1,4 @@
-﻿# System Components
+# System Components
 
 This page maps the codebase to its runtime components. Paths are relative to the
 repository root.
@@ -56,15 +56,15 @@ flowchart TB
 
 Notable frontend modules:
 
-- `api.ts` â€” typed wrappers over every endpoint, 30s default timeout (60s for AI
+- `api.ts` — typed wrappers over every endpoint, 30s default timeout (60s for AI
   situation and photo), AbortController cancellation, and in-flight GET
   de-duplication so panels asking for the same data share one request.
-- `types.ts` â€” TypeScript shapes mirroring every API payload.
-- `i18n/` â€” i18next init (`config.ts`), the language registry (`languages.ts`),
+- `types.ts` — TypeScript shapes mirroring every API payload.
+- `i18n/` — i18next init (`config.ts`), the language registry (`languages.ts`),
   runtime speech/voice capability detection (`capabilities.ts`), language
   detection (`detect.ts`), and React providers (`LanguageProvider.tsx`,
   `TtsProvider.tsx`).
-- `hooks/` â€” `useSpeechRecognition`, `useSpeechSynthesis`, `useResponseLanguage`.
+- `hooks/` — `useSpeechRecognition`, `useSpeechSynthesis`, `useResponseLanguage`.
 
 ## Backend (`backend/app`)
 
@@ -117,13 +117,13 @@ flowchart TB
 
 | Service | Responsibility | Key external data |
 |---|---|---|
-| `live_risk.py` | Live 0â€“1 risk score; cross-area ranking | Open-Meteo, EE susceptibility |
+| `live_risk.py` | Live 0–1 risk score; cross-area ranking | Open-Meteo, EE susceptibility |
 | `forecast.py` | 7-day daily outlook + 6h/24h/72h horizons | Open-Meteo (daily + hourly) |
 | `flood_zones.py` | Flood-prone zone image & GeoJSON | Sentinel-1 SAR, JRC GSW, SRTM |
 | `damage.py` | Buildings/population exposed + damage scenarios | GHSL built-up, WorldPop |
 | `impact.py` | Nationwide exposure rollup (cache-only) | Firestore caches |
 | `new_construction.py` | Multi-signal construction change detection | Sentinel-2, Dynamic World |
-| `imagery.py` | Before/after true-colour composites â†’ Cloud Storage | Sentinel-2 Harmonized |
+| `imagery.py` | Before/after true-colour composites → Cloud Storage | Sentinel-2 Harmonized |
 | `agri_loss.py` | Crop-loss estimate + portfolio rollup | ESA WorldCover + assumptions |
 | `validation.py` | Predicted vs observed flood extent metrics | Sentinel-1 SAR |
 
@@ -138,17 +138,17 @@ flowchart TB
 
 ### Supporting modules
 
-- `basins.py` â€” the 100-area registry (`PILOTS`), per-area region/basin mapping,
+- `basins.py` — the 100-area registry (`PILOTS`), per-area region/basin mapping,
   coverage tiers (`live`/`modelled`/`partial`), and real SAR `VALIDATION_METRICS`.
-- `ee_client.py` â€” idempotent Earth Engine init using the configured GCP project.
-- `ttl_cache.py` â€” thread-safe in-process TTL cache (`get`/`set`/`get_or_set`).
-- `config.py` â€” `pydantic-settings` reading environment / `.env`.
+- `ee_client.py` — idempotent Earth Engine init using the configured GCP project.
+- `ttl_cache.py` — thread-safe in-process TTL cache (`get`/`set`/`get_or_set`).
+- `config.py` — `pydantic-settings` reading environment / `.env`.
 
 ## Scripts and tests
 
-- `backend/scripts/` â€” one-off cache-warming sweeps (imagery, agri-loss) and a
+- `backend/scripts/` — one-off cache-warming sweeps (imagery, agri-loss) and a
   latency probe. `backend/scripts/validation_sweep.py` runs SAR validation.
-- `backend/tests/` â€” offline unit tests (`test_registry.py`, `test_languages.py`,
+- `backend/tests/` — offline unit tests (`test_registry.py`, `test_languages.py`,
   and others) run with `python -m tests.<name>` (pytest is not required).
 
 See [Testing and validation](Testing-and-Validation) for details.

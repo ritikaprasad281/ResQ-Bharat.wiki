@@ -1,4 +1,4 @@
-﻿# Data Flow and Pipelines
+# Data Flow and Pipelines
 
 This page describes how each major feature turns raw data into a rendered answer.
 All pipelines share two principles: **cache the expensive parts** and **degrade
@@ -69,10 +69,10 @@ flowchart TB
     Req["GET /api/agri-loss?pilot=ID"]
     Flood["Flood-zone confidence mask<br/>(>= 0.3) within river corridor"]
     Crop["ESA WorldCover cropland (class 40)"]
-    Exp["Exposed cropland = cropland âˆ© flood corridor"]
-    Dmg["Damaged area = exposed Ã— damage fraction"]
+    Exp["Exposed cropland = cropland ∩ flood corridor"]
+    Dmg["Damaged area = exposed × damage fraction"]
     Alloc["Allocate damaged ha by regional crop mix"]
-    Val["Value by yield Ã— price per crop"]
+    Val["Value by yield × price per crop"]
     Sev["Severity (worse of share / value)"]
     Out["Estimate + ranges + assumptions + disclaimer"]
 

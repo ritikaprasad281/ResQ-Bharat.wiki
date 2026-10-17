@@ -1,4 +1,4 @@
-﻿# Deployment and Infrastructure
+# Deployment and Infrastructure
 
 ResQ Bharat runs entirely on managed Google Cloud services in the
 `ganga-flood` project. There are two deploy targets: the backend (Cloud Run) and
@@ -9,7 +9,7 @@ the frontend (Firebase Hosting).
 ```mermaid
 flowchart LR
     subgraph GCP["GCP project: ganga-flood"]
-        CR["Cloud Run<br/>ganga-flood-api Â· asia-south1"]
+        CR["Cloud Run<br/>ganga-flood-api · asia-south1"]
         FS["Firestore"]
         GCS["Cloud Storage<br/>ganga-flood-imagery"]
         PS["Pub/Sub topic<br/>flood-alerts"]
@@ -25,10 +25,10 @@ flowchart LR
     CR --> EE
 ```
 
-## Backend â€” Cloud Run
+## Backend — Cloud Run
 
 - **Service:** `ganga-flood-api`, region `asia-south1`.
-- **Container:** `backend/Dockerfile` â€” Python 3.12 slim, installs
+- **Container:** `backend/Dockerfile` — Python 3.12 slim, installs
   `requirements.txt`, runs `uvicorn app.main:app` on `$PORT` (8080).
 - **Deploy from source** (from the `backend` directory):
 
@@ -39,10 +39,10 @@ flowchart LR
 - Earth Engine and Firestore use the service account attached to the Cloud Run
   service (Application Default Credentials on the platform).
 
-## Frontend â€” Firebase Hosting
+## Frontend — Firebase Hosting
 
 - **Site:** `resqbharat` (`firebase.json`), serving `frontend/dist`.
-- SPA rewrite: all paths â†’ `/index.html`. Long-lived immutable cache headers on
+- SPA rewrite: all paths → `/index.html`. Long-lived immutable cache headers on
   hashed JS/CSS.
 - **Build and deploy:**
 
@@ -53,8 +53,8 @@ flowchart LR
   firebase deploy --only hosting --project ganga-flood
   ```
 
-> A `npm run build` that prints "âœ“ built in Xs" is successful even if the shell
-> reports a non-zero code â€” that is a chunk-size warning on stderr, not a failure.
+> A `npm run build` that prints "✓ built in Xs" is successful even if the shell
+> reports a non-zero code — that is a chunk-size warning on stderr, not a failure.
 
 ## Cloud Storage
 
@@ -92,5 +92,5 @@ flowchart LR
 ```
 
 > This page documents the deploy **commands and targets present in the repo**. It
-> does not assert specific IAM role bindings, quotas, or billing configuration â€”
+> does not assert specific IAM role bindings, quotas, or billing configuration —
 > verify those in the Cloud console for your environment.

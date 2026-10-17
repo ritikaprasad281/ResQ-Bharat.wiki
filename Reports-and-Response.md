@@ -1,4 +1,4 @@
-﻿# Reports and Response
+# Reports and Response
 
 ResQ Bharat lets you **submit hazard reports** from the ground and **view recent
 reports** from others. This crowd-sourced layer complements the satellite view.
@@ -9,10 +9,10 @@ reports** from others. This crowd-sourced layer complements the satellite view.
 
 Open the **Report** page and fill in:
 
-- **Location** (required) â€” where the hazard is.
-- **Hazard type** (required) â€” e.g. flooding, waterlogging, landslide, road
+- **Location** (required) — where the hazard is.
+- **Hazard type** (required) — e.g. flooding, waterlogging, landslide, road
   blockage.
-- **Severity** (required) â€” how serious it is.
+- **Severity** (required) — how serious it is.
 - Optional: a **description**, your **name** and **contact**, and the specific area.
 
 Submit, and the report is saved and appears in the recent-reports list.
@@ -40,9 +40,9 @@ understand what people on the ground are seeing, alongside the model's view.
 
 ## Good reporting practice
 
-- Be specific about the **location** â€” a landmark helps responders.
+- Be specific about the **location** — a landmark helps responders.
 - Report **what you can see**, not rumours.
-- If conditions are dangerous, prioritise your safety first â€” see
+- If conditions are dangerous, prioritise your safety first — see
   [Flood safety](Flood-Safety).
 
 ## Alerts

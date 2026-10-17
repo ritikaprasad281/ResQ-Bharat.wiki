@@ -1,4 +1,4 @@
-﻿# API Reference
+# API Reference
 
 Base URL (production): the Cloud Run service. All application routes are mounted
 under `/api`. The frontend sets the base via `VITE_API_BASE`. Responses are JSON.
@@ -148,7 +148,7 @@ safety practice, explicitly not fabricating facility data.
 
 ### `POST /api/ai/situation`
 
-Body: `language`, `response_language?`, `limit` (default 8, capped 1â€“20). Returns
+Body: `language`, `response_language?`, `limit` (default 8, capped 1–20). Returns
 `{ language, generated_at, assessed, total, high_or_severe_count, report }`.
 Synthesises the cached live ranking into a SITREP.
 
@@ -156,13 +156,13 @@ Synthesises the cached live ranking into a SITREP.
 
 **Multipart form** (not JSON). Fields: `file` (image), optional `question`,
 `location`, `language`, `response_language`. Server validates MIME
-(`image/jpeg|png|webp|heic` else **415**), non-empty body (**400**), â‰¤ 8 MB
+(`image/jpeg|png|webp|heic` else **415**), non-empty body (**400**), ≤ 8 MB
 (**413**); a vision failure returns **502**. Returns `{ language, location,
 question, assessment }`.
 
 ## Error conventions
 
-- Unknown pilot â†’ **404** with a message listing valid ids.
-- Report write failure â†’ **503**.
-- Photo validation failures â†’ **415 / 413 / 400**; vision failure â†’ **502**.
+- Unknown pilot → **404** with a message listing valid ids.
+- Report write failure → **503**.
+- Photo validation failures → **415 / 413 / 400**; vision failure → **502**.
 - Cache write failures never fail a request (best-effort).

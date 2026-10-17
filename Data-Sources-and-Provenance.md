@@ -1,8 +1,8 @@
-﻿# Data Sources and Provenance
+# Data Sources and Provenance
 
 ResQ Bharat derives everything from public satellite products, a free weather API,
 and documented economic assumptions. No proprietary or private datasets are used.
-Provenance is surfaced in API responses so the UI can show what each layer is â€”
+Provenance is surfaced in API responses so the UI can show what each layer is —
 and is not.
 
 ## External data sources
@@ -10,8 +10,8 @@ and is not.
 | Source | Type | Temporal | Role |
 |---|---|---|---|
 | Open-Meteo | Weather API | 3-day observed + 7-day forecast, fetched on request | Rainfall pressure, forecast |
-| Sentinel-1 SAR (`COPERNICUS/S1_GRD`) | Satellite radar | Monsoon scenes 2019â€“2024 | Observed flood frequency; validation |
-| JRC Global Surface Water v1.4 | Satellite-derived | 1984â€“2021 | Seasonal/permanent water, channel |
+| Sentinel-1 SAR (`COPERNICUS/S1_GRD`) | Satellite radar | Monsoon scenes 2019–2024 | Observed flood frequency; validation |
+| JRC Global Surface Water v1.4 | Satellite-derived | 1984–2021 | Seasonal/permanent water, channel |
 | SRTM 30 m (`USGS/SRTMGL1_003`) | Elevation | 2000 survey | Terrain / height-above-drainage |
 | Sentinel-2 Harmonized | Optical | ~2016 baseline + 2026 recent windows | Imagery; NDBI/NDVI change |
 | Dynamic World | Land cover (ML) | Baseline vs recent | Built-up probability change |
@@ -23,10 +23,10 @@ and is not.
 
 - **Depth-damage factors** (0.20 / 0.40 / 0.65 for 1-in-10/25/100) from published
   flood-loss literature.
-- **Replacement cost** â‚¹15,000/mÂ²; **typical footprint** 70 mÂ².
+- **Replacement cost** ₹15,000/m²; **typical footprint** 70 m².
 - **Crop yield / price** indicative national averages (Agricultural Statistics at
-  a Glance / CACP MSP, 2023â€“24 levels).
-- **Regional cropping mix** per state/UT â€” a documented assumption, not a measured
+  a Glance / CACP MSP, 2023–24 levels).
+- **Regional cropping mix** per state/UT — a documented assumption, not a measured
   crop map.
 
 These are **assumptions for estimation**, labelled as such wherever they appear.
@@ -63,7 +63,7 @@ flowchart LR
 
 Satellite datasets are accessed through Google Earth Engine under its terms;
 Open-Meteo is a free API. This repository does not redistribute the underlying
-datasets â€” it computes derived metrics on demand. Consult each provider's terms
+datasets — it computes derived metrics on demand. Consult each provider's terms
 before any commercial or operational use.
 
 ## What is never a source

@@ -1,4 +1,4 @@
-﻿# Testing and Validation
+# Testing and Validation
 
 The project has two complementary quality mechanisms: **offline unit tests** for
 pure logic, and **scientific validation** of flood predictions against observed
@@ -37,7 +37,7 @@ flowchart LR
     Pred["Predicted flood zones"] --> Compare["Pixel comparison"]
     Obs["Observed water (Sentinel-1 SAR)"] --> Compare
     Compare --> TP["TP / FP / FN"]
-    TP --> Metrics["Precision Â· Recall Â· IoU"]
+    TP --> Metrics["Precision · Recall · IoU"]
 ```
 
 - Documented events are listed by `GET /api/events`.
@@ -54,10 +54,10 @@ produce an aggregate view of predictive skill.
 
 ## Interpreting metrics honestly
 
-- **Precision** â€” of the pixels we flagged as flood-prone, how many actually
+- **Precision** — of the pixels we flagged as flood-prone, how many actually
   flooded.
-- **Recall** â€” of the pixels that actually flooded, how many we flagged.
-- **IoU** â€” overlap between predicted and observed flood extents.
+- **Recall** — of the pixels that actually flooded, how many we flagged.
+- **IoU** — overlap between predicted and observed flood extents.
 
 These describe **static flood-zone delineation** against past events. They do
 **not** validate the live rainfall-driven risk score as a calibrated probability
@@ -72,5 +72,5 @@ a browser test for critical UI flows. See
 [Limitations and roadmap](Limitations-and-Roadmap).
 
 > Only the checks described above are asserted. Do not interpret the presence of
-> this page as evidence that a given test currently passes in your environment â€”
+> this page as evidence that a given test currently passes in your environment —
 > run the commands to confirm.

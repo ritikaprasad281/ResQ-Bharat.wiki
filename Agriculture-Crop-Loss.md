@@ -1,4 +1,4 @@
-﻿# Agriculture Crop Loss
+# Agriculture Crop Loss
 
 Implemented in `backend/app/services/agri_loss.py`. This feature estimates
 flood-related agricultural loss for a study area: how much cropland is exposed,
@@ -15,11 +15,11 @@ how much is estimated damaged, and an indicative monetary value in Indian Rupees
 flowchart TB
     Flood["Flood-zone confidence >= 0.3<br/>within river corridor"]
     Crop["ESA WorldCover cropland (class 40, 10 m)"]
-    Exp["Exposed cropland = cropland âˆ© flood corridor<br/>(measured, ha)"]
-    Dmg["Damaged area = exposed Ã— 0.40<br/>(range 0.25â€“0.55)"]
+    Exp["Exposed cropland = cropland ∩ flood corridor<br/>(measured, ha)"]
+    Dmg["Damaged area = exposed × 0.40<br/>(range 0.25–0.55)"]
     Profile["Regional crop-mix profile<br/>(by state/UT)"]
     Alloc["Allocate damaged ha across crops"]
-    Val["Loss = Î£ ha Ã— yield(t/ha) Ã— price(INR/t)"]
+    Val["Loss = Σ ha × yield(t/ha) × price(INR/t)"]
     Sev["Severity = worse of share / value"]
     Out["Estimate + low/high ranges + assumptions"]
 
@@ -48,7 +48,7 @@ never presented as exact.
 The code holds coarse national-average yield (t/ha) and farm-gate/MSP-indicative
 price (INR/t) assumptions for nine crops (rice, wheat, maize, sugarcane, cotton,
 pulses, oilseeds, millets, jute). These are drawn from public agricultural
-statistics (Agricultural Statistics at a Glance / CACP MSP, indicative 2023â€“24
+statistics (Agricultural Statistics at a Glance / CACP MSP, indicative 2023–24
 levels). They are **assumptions for estimation, not per-field data**, kept in one
 place so they can be refined.
 
@@ -65,7 +65,7 @@ crop map.
 For each crop:
 
 ```
-loss_inr = damaged_area_crop(ha) Ã— yield(t/ha) Ã— price(INR/t)
+loss_inr = damaged_area_crop(ha) × yield(t/ha) × price(INR/t)
 ```
 
 The damage fraction is already baked into `damaged_area_ha`, so it is **not**
@@ -77,10 +77,10 @@ fraction band.
 Loss is classified on two independent axes and the **worse** of the two is taken,
 with the basis made explicit:
 
-- **Share** = damaged cropland / total AOI cropland (severe â‰¥ 0.30, high â‰¥ 0.15,
-  moderate â‰¥ 0.05, else low)
-- **Value** = estimated monetary loss (severe â‰¥ â‚¹50 cr, high â‰¥ â‚¹10 cr,
-  moderate â‰¥ â‚¹1 cr, else low)
+- **Share** = damaged cropland / total AOI cropland (severe ≥ 0.30, high ≥ 0.15,
+  moderate ≥ 0.05, else low)
+- **Value** = estimated monetary loss (severe ≥ ₹50 cr, high ≥ ₹10 cr,
+  moderate ≥ ₹1 cr, else low)
 
 This avoids a large-but-low-value area or a small-but-high-value area being
 mislabelled.

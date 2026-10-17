@@ -1,4 +1,4 @@
-﻿# Configuration and Environment
+# Configuration and Environment
 
 Backend configuration is centralised in `backend/app/config.py` using
 `pydantic-settings`, which reads from environment variables and an optional

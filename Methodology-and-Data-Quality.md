@@ -1,4 +1,4 @@
-﻿# Methodology and Data Quality
+# Methodology and Data Quality
 
 This page explains, in plain language, how ResQ Bharat produces its numbers and how
 much to trust them. For the technical detail, see
@@ -6,13 +6,13 @@ much to trust them. For the technical detail, see
 
 ## Where the data comes from
 
-- **Rainfall** â€” a free weather service provides the last 3 days of observed rain
+- **Rainfall** — a free weather service provides the last 3 days of observed rain
   and a 7-day forecast. This is the only part that is genuinely "live."
-- **Flood history** â€” radar satellites record where water appeared during past
+- **Flood history** — radar satellites record where water appeared during past
   monsoons.
-- **Surface water & terrain** â€” global datasets show permanent/seasonal water and
+- **Surface water & terrain** — global datasets show permanent/seasonal water and
   land height.
-- **Land cover** â€” satellite maps show cropland and built-up areas.
+- **Land cover** — satellite maps show cropland and built-up areas.
 
 ## How the risk score is built
 
@@ -29,7 +29,7 @@ actually triggers flooding. The combined value is grouped into four levels.
 > The score is a **transparent estimate**, not a calibrated probability and not an
 > official forecast.
 
-## Coverage tiers â€” read the badge
+## Coverage tiers — read the badge
 
 | Badge | Meaning | Trust |
 |---|---|---|
@@ -38,19 +38,19 @@ actually triggers flooding. The combined value is grouped into four levels.
 | **Partial** | Harder terrain (hills, desert, islands); limited coverage | Use with caution |
 
 Validated areas carry accuracy metrics (precision, recall, overlap) derived from
-real flood events â€” so you can see how well predictions matched reality.
+real flood events — so you can see how well predictions matched reality.
 
 ## Data freshness
 
 - **Live:** rainfall (fetched when you view an area).
-- **Static:** flood history, terrain, surface water, land cover â€” these are dataset
+- **Static:** flood history, terrain, surface water, land cover — these are dataset
   snapshots from their respective time periods, **not** observations of today.
 - **Cached:** heavy outputs (zones, crop loss, construction, imagery) are stored and
   shown with the time they were generated.
 
 ## Honest limitations
 
-- No live river-gauge readings â€” the app can't confirm flooding is happening **now**.
+- No live river-gauge readings — the app can't confirm flooding is happening **now**.
 - No official alerts/evacuation feeds.
 - Economic figures (damage, crop loss) are **assumptions** for estimation.
 - A low score is not a safety guarantee.

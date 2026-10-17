@@ -1,4 +1,4 @@
-﻿# ResQ Bharat â€” Documentation
+# ResQ Bharat — Documentation
 
 **Live app:** https://resqbharat.web.app
 
@@ -6,7 +6,7 @@ ResQ Bharat is an AI-powered, satellite-grounded flood intelligence platform for
 river basins across India. It fuses satellite radar, terrain, built-up surface,
 cropland, population and live weather into flood-prone zone maps, a transparent
 live flood-risk score, rainfall forecasts, floodplain-development monitoring,
-agricultural crop-loss estimates, and a multilingual Gemini assistant â€” covering
+agricultural crop-loss estimates, and a multilingual Gemini assistant — covering
 **100 study areas across 28 states + 8 union territories**.
 
 This documentation set is split into a **technical wiki** (for engineers,

@@ -1,4 +1,4 @@
-﻿### ResQ Bharat Wiki
+### ResQ Bharat Wiki
 
 **[Home](Home)**
 

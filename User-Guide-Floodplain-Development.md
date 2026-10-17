@@ -1,17 +1,17 @@
-﻿# Floodplain Development
+# Floodplain Development
 
-The floodplain view highlights **new construction near rivers** â€” places where
+The floodplain view highlights **new construction near rivers** — places where
 building appears to have happened inside flood-prone corridors. This supports
 awareness and planning; it is **not** a legal determination.
 
 ## What it shows
 
-- **Construction candidates** â€” marked areas where multiple satellite signals agree
+- **Construction candidates** — marked areas where multiple satellite signals agree
   that new built-up land has appeared close to a river.
-- **Priority** â€” a ranking (higher / review / lower) that combines how much the
+- **Priority** — a ranking (higher / review / lower) that combines how much the
   change overlaps the hazard zone, how close it is to the river, detection
   confidence, and the size of the change.
-- **Estimates** â€” indicative figures such as affected footprint, households, and
+- **Estimates** — indicative figures such as affected footprint, households, and
   potential cost at risk.
 
 ## How change is detected
@@ -30,7 +30,7 @@ channels, and sandbars so natural features aren't mistaken for construction.
 flowchart LR
     Base["Older satellite baseline"] --> Diff["Compare"]
     Recent["Recent satellite period"] --> Diff
-    Diff --> Signs["Built-up â†‘ Â· index â†‘ Â· vegetation â†“"]
+    Diff --> Signs["Built-up ↑ · index ↑ · vegetation ↓"]
     Signs --> Filter["Keep only river corridor,<br/>remove water/sandbars"]
     Filter --> Rank["Rank by hazard overlap,<br/>proximity, confidence, size"]
     Rank --> Candidates["Candidates for review"]

@@ -1,7 +1,7 @@
-﻿# Troubleshooting
+# Troubleshooting
 
 Common issues and what they mean. Many "problems" are the app being honest about
-data it couldn't compute â€” not a fault on your side.
+data it couldn't compute — not a fault on your side.
 
 ## A panel says "data unavailable"
 

@@ -1,6 +1,6 @@
-﻿# User Guide
+# User Guide
 
-Welcome to **ResQ Bharat** â€” an India-wide flood intelligence companion. This guide
+Welcome to **ResQ Bharat** — an India-wide flood intelligence companion. This guide
 helps citizens, volunteers, and local responders use the app effectively. It
 assumes no technical background.
 

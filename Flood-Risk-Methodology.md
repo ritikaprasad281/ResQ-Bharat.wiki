@@ -1,7 +1,7 @@
-﻿# Flood-Risk Methodology
+# Flood-Risk Methodology
 
 The live flood-risk score is a **transparent, relative early-warning index on a
-0â€“1 scale â€” not a calibrated flood probability or an official forecast.** This
+0–1 scale — not a calibrated flood probability or an official forecast.** This
 page documents the exact formula as implemented in
 `backend/app/services/live_risk.py`. The same values are published verbatim in
 every `/api/risk` response under `methodology`, so the UI and this document share
@@ -10,16 +10,16 @@ one source of truth.
 ## The formula
 
 ```
-risk = 0.35 Ã— susceptibility + 0.65 Ã— rainfall_pressure
+risk = 0.35 × susceptibility + 0.65 × rainfall_pressure
 ```
 
 where
 
 ```
-rainfall_pressure = 0.4 Ã— antecedent(3-day) + 0.6 Ã— forecast(7-day)
+rainfall_pressure = 0.4 × antecedent(3-day) + 0.6 × forecast(7-day)
 ```
 
-Each rainfall term is normalised to a saturating 0â€“1 scale:
+Each rainfall term is normalised to a saturating 0–1 scale:
 
 ```
 antecedent = min(antecedent_3d_mm / 150, 1.0)
@@ -57,7 +57,7 @@ Permanent open water is excluded so the score represents floodable **land**. See
 ### Rainfall pressure (live)
 
 Fetched per request from Open-Meteo for the area centroid: 3 days of observed
-rainfall plus a 7-day forecast. Missing days are tracked explicitly â€” if any
+rainfall plus a 7-day forecast. Missing days are tracked explicitly — if any
 expected day is absent, `data_quality.rainfall_complete` is `false` and the score
 may be **understated** (missing days are not silently treated as zero).
 
@@ -74,9 +74,9 @@ flowchart LR
 
 | Level | Score range |
 |---|---|
-| severe | â‰¥ 0.75 |
-| high | â‰¥ 0.50 and < 0.75 |
-| medium | â‰¥ 0.25 and < 0.50 |
+| severe | ≥ 0.75 |
+| high | ≥ 0.50 and < 0.75 |
+| medium | ≥ 0.25 and < 0.50 |
 | low | < 0.25 |
 
 An area is considered "under alert" (surfaced in `/api/alerts`) when its level is
@@ -100,13 +100,13 @@ Each area also carries a **coverage tier**:
 
 | Tier | Meaning |
 |---|---|
-| `live` | Ganga/Bihar core **or** SAR-validated at IoU â‰¥ 0.50 against a documented flood event |
+| `live` | Ganga/Bihar core **or** SAR-validated at IoU ≥ 0.50 against a documented flood event |
 | `modelled` | Runs on real per-area data but not yet validated against a recorded flood |
 | `partial` | Steep Himalayan/hill corridors, ephemeral desert rivers, or small islands where riverine assumptions are weaker |
 
 Unlisted areas default to `modelled` (never `live`), so coverage claims never
 overstate validation. Validation metrics are reproducible via
-`/api/validate?pilot=<id>&event=<event>` â€” see
+`/api/validate?pilot=<id>&event=<event>` — see
 [Testing and validation](Testing-and-Validation).
 
 ## What the score is not

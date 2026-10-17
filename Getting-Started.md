@@ -1,4 +1,4 @@
-﻿# Getting Started
+# Getting Started
 
 This page gets you from opening ResQ Bharat to viewing your area in a few steps.
 
@@ -13,7 +13,7 @@ Use the language switcher in the top navigation bar. The interface is available 
 ten Indian languages: English, Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati,
 Kannada, Malayalam, and Punjabi. Your choice is remembered on your device.
 
-> AI answers can be given in even more languages than the menu interface â€” see
+> AI answers can be given in even more languages than the menu interface — see
 > [Multilingual & voice](Multilingual-and-Voice).
 
 ## 3. Find your area
@@ -28,15 +28,15 @@ territories), organised by river basin.
 
 Once an area is selected, the [home dashboard](Home-Dashboard) shows its current
 flood-risk level, rainfall context, and a 7-day outlook. Explore deeper layers from
-there â€” see [Flood intelligence](Flood-Intelligence).
+there — see [Flood intelligence](Flood-Intelligence).
 
 ## Navigating the app
 
 ```mermaid
 flowchart LR
-    Home["Home â€” risk overview"] --> Explore["Explore â€” map & zones"]
-    Home --> Flood["Floodplain â€” new construction"]
-    Home --> Agri["Agriculture â€” crop loss"]
+    Home["Home — risk overview"] --> Explore["Explore — map & zones"]
+    Home --> Flood["Floodplain — new construction"]
+    Home --> Agri["Agriculture — crop loss"]
     Home --> Report["Report a hazard"]
     Home --> AI["AI help"]
     Home --> Safety["Flood safety"]
@@ -47,7 +47,7 @@ Use the top navigation bar to move between these sections at any time.
 
 ## Tips
 
-- If a panel shows "data unavailable," the system is being honest â€” that layer
+- If a panel shows "data unavailable," the system is being honest — that layer
   couldn't be computed for your area right now. See
   [Troubleshooting](Troubleshooting).
 - Coverage differs by area. Some areas are **validated** against past floods;

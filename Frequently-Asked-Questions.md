@@ -1,4 +1,4 @@
-﻿# Frequently Asked Questions
+# Frequently Asked Questions
 
 Quick answers to common questions. For detail, follow the links.
 
@@ -10,7 +10,7 @@ forecasts, and AI. Always follow official warnings and call **112** in an emerge
 ## Can it tell me if my area is flooding right now?
 
 No. It has **no live river gauges**. It estimates **risk** from rainfall and flood-
-proneness, and shows **where** flooding is historically likely â€” not live flood
+proneness, and shows **where** flooding is historically likely — not live flood
 status.
 
 ## What does the risk level mean?
@@ -28,7 +28,7 @@ validated areas more. See
 
 ## Are the crop-loss and damage rupee figures accurate?
 
-They are **indicative estimates** using documented assumptions, shown with ranges â€”
+They are **indicative estimates** using documented assumptions, shown with ranges —
 useful for planning, not for accounting or insurance.
 
 ## Does "new construction" mean illegal building?
@@ -49,7 +49,7 @@ input/read-aloud depend on your device. See
 
 ## Is my data private?
 
-Reports are stored, and name/contact are optional â€” only share what you're
+Reports are stored, and name/contact are optional — only share what you're
 comfortable with. Uploaded photos are processed by the AI model. See
 [Security & privacy](Security-and-Privacy).
 

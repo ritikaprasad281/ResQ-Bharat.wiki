@@ -1,4 +1,4 @@
-﻿# AI and Gemini Integration
+# AI and Gemini Integration
 
 All generative-AI features use Google Gemini via the `google-genai` SDK,
 implemented in `backend/app/clients/gemini_client.py`. Every capability is
@@ -11,7 +11,7 @@ The client tries a primary model and falls back to older flash tiers if one is
 overloaded (503) or unavailable (404), keeping responses available during spikes:
 
 ```
-gemini-3.8-flash â†’ gemini-3.7-flash â†’ gemini-3.6-flash â†’ gemini-3.5-flash â†’ gemini-flash-latest
+gemini-3.8-flash → gemini-3.7-flash → gemini-3.6-flash → gemini-3.5-flash → gemini-flash-latest
 ```
 
 Both text (`_generate`) and multimodal (`_generate_parts`) paths iterate this
@@ -78,7 +78,7 @@ ranking and counts high/severe areas before calling Gemini.
 `types.Part.from_bytes(data, mime_type)`. The prompt (`_PHOTO_SYSTEM`) requires:
 
 - Assess **only what is visibly evident**; depth only in qualitative,
-  reference-based terms â€” never a precise cm/m figure (depth cannot be measured
+  reference-based terms — never a precise cm/m figure (depth cannot be measured
   from a photo).
 - Flag visible hazards: current/flow, submerged obstacles, proximity to
   electrical lines, open drains/manholes, contamination, unstable structures.

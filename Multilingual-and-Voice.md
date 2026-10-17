@@ -1,4 +1,4 @@
-﻿# Multilingual and Voice
+# Multilingual and Voice
 
 ResQ Bharat is built for India's linguistic diversity. This page explains language
 options and voice features.
@@ -19,7 +19,7 @@ produced in your selected language.
 flowchart LR
     Pick["Pick language"] --> UI["Interface translates<br/>(10 languages)"]
     Pick --> AI["AI replies in your language<br/>(wider set)"]
-    Voice["Speak your question"] --> STT["Speech â†’ text"]
+    Voice["Speak your question"] --> STT["Speech → text"]
     STT --> AI
     AI --> TTS["Optional: read answer aloud"]
 ```
@@ -29,7 +29,7 @@ flowchart LR
 Where your browser and device support it, you can **speak** a question instead of
 typing. The app converts speech to text and sends it to the assistant.
 
-- Voice support depends on your **browser and device**, and is detected at runtime â€”
+- Voice support depends on your **browser and device**, and is detected at runtime —
   it may not be available everywhere.
 - Speak clearly; background noise reduces accuracy.
 
@@ -41,7 +41,7 @@ where supported. This helps users who prefer listening or have difficulty readin
 ## Honest note on capabilities
 
 - The interface being translated into a language does **not** automatically mean
-  voice input or read-aloud works for that language â€” those depend on your device.
+  voice input or read-aloud works for that language — those depend on your device.
 - If a voice feature is missing, the app falls back to typing and on-screen text.
 
 ## Tips

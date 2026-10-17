@@ -1,4 +1,4 @@
-﻿# Gemini AI Help
+# Gemini AI Help
 
 ResQ Bharat includes an AI assistant (powered by Google Gemini) that explains the
 situation in plain language, in your language. It is grounded in the app's computed
@@ -6,12 +6,12 @@ data and follows strict safety rules.
 
 ## What it can do
 
-- **Briefing** â€” a short summary of an area's current risk, forecast, and exposure.
-- **Chat** â€” ask questions about a specific area and get answers based on its data.
-- **Safety assist** â€” general flood-safety guidance not tied to one area.
-- **Situation report (SITREP)** â€” a nationwide summary of where risk is highest
+- **Briefing** — a short summary of an area's current risk, forecast, and exposure.
+- **Chat** — ask questions about a specific area and get answers based on its data.
+- **Safety assist** — general flood-safety guidance not tied to one area.
+- **Situation report (SITREP)** — a nationwide summary of where risk is highest
   right now.
-- **Photo check** â€” upload a flood photo and get a description and basic
+- **Photo check** — upload a flood photo and get a description and basic
   observations.
 
 ## How answers stay trustworthy

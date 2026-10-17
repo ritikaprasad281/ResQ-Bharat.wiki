@@ -1,4 +1,4 @@
-﻿# Limitations and Roadmap
+# Limitations and Roadmap
 
 Honesty about limitations is a core design principle of ResQ Bharat. This page
 collects what the system is **not**, and reasonable directions for future work.
@@ -13,7 +13,7 @@ Nothing here should be read as a committed delivery date.
 | Live rainfall-driven risk score | **Implemented** (transparent heuristic, not calibrated probability) |
 | 7-day forecast outlook | **Implemented** (derived from Open-Meteo) |
 | Floodplain construction change detection | **Implemented** (multi-signal; needs field verification) |
-| Crop-loss estimation | **Implemented** (satellite extent Ã— economic assumptions) |
+| Crop-loss estimation | **Implemented** (satellite extent × economic assumptions) |
 | Damage / exposure estimates | **Implemented** (depth-damage assumptions) |
 | Before/after imagery | **Implemented** (pre-rendered to Cloud Storage) |
 | Multilingual Gemini assistance, SITREP, photo check | **Implemented** (requires API key) |
@@ -33,7 +33,7 @@ Nothing here should be read as a committed delivery date.
 - **Static layers are dataset epochs**, not observations of today. Only rainfall is
   live.
 - **Economic figures are assumptions** (replacement cost, yields, prices, cropping
-  mix) â€” directional, not accounting-grade.
+  mix) — directional, not accounting-grade.
 - **Change detection flags candidates**, not confirmed illegal construction; always
   verify on the ground.
 - **No gauge/official data**: the system cannot confirm that flooding is happening
@@ -66,5 +66,5 @@ Potential next steps, roughly in priority order:
 5. **Delivery**: implement a Pub/Sub consumer for real alert dispatch.
 6. **Quality**: add automated API and browser tests plus a CI pipeline.
 
-> AI generated analysis â€” please validate against the source before relying on any
+> AI generated analysis — please validate against the source before relying on any
 > status above.

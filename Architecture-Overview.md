@@ -1,9 +1,9 @@
-﻿# Architecture Overview
+# Architecture Overview
 
 ResQ Bharat is a two-tier web application: a React single-page app (SPA) served
 as static files, talking over REST to a stateless FastAPI backend. The backend
 orchestrates Google Earth Engine, Open-Meteo, Gemini, Firestore, Cloud Storage
-and Pub/Sub. There is no self-hosted database or GIS stack â€” all geospatial
+and Pub/Sub. There is no self-hosted database or GIS stack — all geospatial
 computation runs server-side in Earth Engine, and durable state lives in managed
 Google Cloud services.
 
@@ -30,7 +30,7 @@ flowchart TB
         Static["Static JS/CSS/HTML bundle"]
     end
 
-    subgraph Run["Cloud Run Â· asia-south1 (ganga-flood-api)"]
+    subgraph Run["Cloud Run · asia-south1 (ganga-flood-api)"]
         FastAPI["FastAPI app (app.main)"]
         Routers["routers/api.py"]
         Services["services/*"]

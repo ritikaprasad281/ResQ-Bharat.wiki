@@ -1,4 +1,4 @@
-﻿# Map and Location Navigation
+# Map and Location Navigation
 
 The map is where ResQ Bharat's intelligence becomes visual. This page explains how
 to find a place and read what you see.
@@ -11,7 +11,7 @@ centres on it and the dashboards update.
 
 ## Reading the map
 
-- **Flood zones** appear as shaded polygons in different risk classes â€” darker or
+- **Flood zones** appear as shaded polygons in different risk classes — darker or
   more intense shading means higher modelled flood likelihood.
 - **Before/after imagery** lets you compare satellite views across time using a
   slider, to see change on the ground.
@@ -21,14 +21,14 @@ centres on it and the dashboards update.
 ```mermaid
 flowchart LR
     Search["Search a place"] --> Center["Map centres on area"]
-    Center --> Layers["Toggle layers:<br/>zones Â· imagery Â· construction"]
+    Center --> Layers["Toggle layers:<br/>zones · imagery · construction"]
     Layers --> Read["Read risk classes & markers"]
     Read --> Dive["Open AI help or a report"]
 ```
 
 ## Tips for reading zones
 
-- Zones show **where** flooding is likely, based on history and terrain â€” not a
+- Zones show **where** flooding is likely, based on history and terrain — not a
   live flood map of today.
 - Permanent rivers and lakes are deliberately **excluded**, so a river channel is
   not shown as "at risk."
@@ -38,7 +38,7 @@ flowchart LR
 ## Imagery
 
 Before/after composites are **pre-rendered** satellite images (cloud-filtered).
-Some areas may show "imagery unavailable" when a clean composite couldn't be made â€”
+Some areas may show "imagery unavailable" when a clean composite couldn't be made —
 that's expected honesty, not an error on your side.
 
 ## Performance note

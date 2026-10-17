@@ -1,4 +1,4 @@
-﻿# Geospatial and Satellite Data
+# Geospatial and Satellite Data
 
 All geospatial computation runs server-side in Google Earth Engine (EE). There is
 no local GIS stack. This page documents which EE datasets are used and how they
@@ -19,9 +19,9 @@ are combined. Earth Engine is initialised once per instance in
 | ESA WorldCover v200 | `ESA/WorldCover/v200` | Cropland extent (class 40) |
 
 > Dataset IDs above are copied directly from the service code. Temporal windows
-> used in code: SAR flood frequency 2019â€“2024 (monsoon months Junâ€“Oct); JRC
-> 1984â€“2021; SRTM 2000 survey; GHSL 2020; Sentinel-2 imagery windows
-> ~Nov 2015â€“Jun 2016 (baseline) and Janâ€“May 2026 (recent).
+> used in code: SAR flood frequency 2019–2024 (monsoon months Jun–Oct); JRC
+> 1984–2021; SRTM 2000 survey; GHSL 2020; Sentinel-2 imagery windows
+> ~Nov 2015–Jun 2016 (baseline) and Jan–May 2026 (recent).
 
 ## Flood-prone zone confidence
 
@@ -46,7 +46,7 @@ flowchart TB
 
 ### Water classification
 
-A Sentinel-1 VV backscatter value below **âˆ’16 dB** (after a 50 m focal-median
+A Sentinel-1 VV backscatter value below **−16 dB** (after a 50 m focal-median
 speckle reduction) is classified as water. Flood frequency is the mean of these
 boolean water masks across the monsoon scenes.
 
@@ -62,7 +62,7 @@ rise, instead of a flat buffer.
 
 `compute_flood_zones_geojson` buckets confidence into four risk classes, applies
 the river corridor, runs a majority filter to merge neighbouring cells, vectorises
-to polygons, simplifies hard pixel staircases, and drops slivers below ~0.08 kmÂ².
+to polygons, simplifies hard pixel staircases, and drops slivers below ~0.08 km².
 The result is the `ZonesGeoJSON` served by `/api/zones` and cached in Firestore.
 
 ```mermaid
@@ -77,7 +77,7 @@ flowchart LR
 
 ## Damage & exposure
 
-`backend/app/services/damage.py` intersects the flood mask (confidence â‰¥ 0.3)
+`backend/app/services/damage.py` intersects the flood mask (confidence ≥ 0.3)
 with GHSL built-up surface and WorldPop population, then applies published
 depth-damage factors across three return-period scenarios:
 
@@ -87,16 +87,16 @@ depth-damage factors across three return-period scenarios:
 | 1-in-25 | 2.0 m | 0.40 | 25 years |
 | 1-in-100 | 3.5 m | 0.65 | 100 years |
 
-Monetary damage uses a configurable replacement cost (â‚¹15,000/mÂ²) and a typical
-footprint (70 mÂ²) to convert built area to a building count. All outputs carry a
+Monetary damage uses a configurable replacement cost (₹15,000/m²) and a typical
+footprint (70 m²) to convert built area to a building count. All outputs carry a
 disclaimer that they are transparent estimates, not guarantees.
 
 ## Honesty notes
 
 - SAR has cloud/timing gaps; the terrain proxy fills floodable land the SAR may
   miss, but the combined score remains a model, not an observation of today.
-- The southwest monsoon window (Junâ€“Oct) only partly covers the Tamil Nadu /
-  south-coast northeast monsoon (Octâ€“Dec), so some coastal-south areas are
+- The southwest monsoon window (Jun–Oct) only partly covers the Tamil Nadu /
+  south-coast northeast monsoon (Oct–Dec), so some coastal-south areas are
   `modelled`.
 - Imagery and change-detection use 10 m imagery that **cannot** confirm
   individual buildings; polygons are land-cover change candidates.

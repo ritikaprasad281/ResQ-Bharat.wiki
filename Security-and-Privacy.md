@@ -1,4 +1,4 @@
-﻿# Security and Privacy
+# Security and Privacy
 
 This page describes how the system handles secrets, user data, and untrusted
 input, based on the code in this repository. It documents what is implemented and
@@ -20,7 +20,7 @@ flags what is **not** guaranteed.
   (length-bounded `location`, `hazard_type`, `severity`, `description`,
   `reporter_name`, `contact`).
 - **Photo upload** (`POST /api/ai/photo`) validates MIME type
-  (`image/jpeg|png|webp|heic` â†’ 415 otherwise), rejects empty bodies (400), and
+  (`image/jpeg|png|webp|heic` → 415 otherwise), rejects empty bodies (400), and
   caps size at 8 MB (413) **before** calling Gemini.
 - **Unknown pilots** return 404 with the list of valid ids rather than leaking
   internal state.

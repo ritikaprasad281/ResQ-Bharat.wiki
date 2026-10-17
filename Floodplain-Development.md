@@ -1,4 +1,4 @@
-﻿# Floodplain Development
+# Floodplain Development
 
 Implemented in `backend/app/services/new_construction.py`. This feature detects
 newly-built construction inside the river flood corridor by comparing a ~2016
@@ -25,8 +25,8 @@ complementary signals so spectral evidence Dynamic World misses is still capture
 | NDBI increase | Sentinel-2 (10 m) | New hard surfaces |
 | NDVI decrease | Sentinel-2 (10 m) | Vegetation cleared for construction |
 
-Candidates are classified by how many signals agree â€” a transparent confidence
-level (1â€“3), **not** a calibrated probability.
+Candidates are classified by how many signals agree — a transparent confidence
+level (1–3), **not** a calibrated probability.
 
 ## Pipeline
 
@@ -40,7 +40,7 @@ flowchart TB
     Dist["Geodesic distance to JRC-traced channel"]
     Corr["Keep within 1.5 km corridor"]
     Hand["HAND-based hazard corridor (500 m)"]
-    Vect["Vectorise, drop isolated pixels, min-area 300 mÂ²"]
+    Vect["Vectorise, drop isolated pixels, min-area 300 m²"]
     Prio["Review-priority score per candidate"]
     Est["Estimate buildings / population / asset value"]
 
@@ -73,7 +73,7 @@ diagnostics panel.
 
 ## Review-priority score
 
-A transparent 0â€“1 score ranks which candidates a human should inspect first.
+A transparent 0–1 score ranks which candidates a human should inspect first.
 It is a **review priority, not a probability of flooding.**
 
 ```
@@ -85,20 +85,20 @@ priority = 0.40*hazard_overlap + 0.25*river_proximity
 |---|---|
 | hazard_overlap | 1 if inside the modelled flood-hazard corridor, else 0 |
 | river_proximity | full at/within 500 m of the channel, linear to 0 |
-| confidence | signal agreement (1â€“3) mapped to 0â€“1 |
+| confidence | signal agreement (1–3) mapped to 0–1 |
 | change_area | full at a 1 ha change |
 
-Levels: `high` â‰¥ 0.60, `review` â‰¥ 0.35, `lower` < 0.35.
+Levels: `high` ≥ 0.60, `review` ≥ 0.35, `lower` < 0.35.
 
 ## From polygons to estimates
 
 The retained change area is converted to indicative figures:
 
-- Footprint area = change area Ã— `BUILT_FOOTPRINT_FRACTION` (0.45)
-- New buildings = footprint area / `AVG_FOOTPRINT_M2` (70 mÂ²)
-- Population at risk = new buildings Ã— `HOUSEHOLD_SIZE` (5)
-- Asset value = footprint area Ã— `COST_PER_M2_INR` (â‚¹15,000)
-- Expected damage = asset value Ã— `REPRESENTATIVE_DAMAGE_FACTOR` (0.40)
+- Footprint area = change area × `BUILT_FOOTPRINT_FRACTION` (0.45)
+- New buildings = footprint area / `AVG_FOOTPRINT_M2` (70 m²)
+- Population at risk = new buildings × `HOUSEHOLD_SIZE` (5)
+- Asset value = footprint area × `COST_PER_M2_INR` (₹15,000)
+- Expected damage = asset value × `REPRESENTATIVE_DAMAGE_FACTOR` (0.40)
 
 The response also includes a per-stage area breakdown (DW signal, spectral,
 combined candidates, within corridor, retained) so the funnel is transparent.
@@ -107,7 +107,7 @@ combined candidates, within corridor, retained) so the funnel is transparent.
 
 > Change inferred from Sentinel-2 spectral change (NDBI/NDVI) and Dynamic World
 > built-probability (2016 vs 2026). 10 m imagery cannot confirm individual
-> buildings â€” polygons are land-cover change candidates and counts are estimates.
+> buildings — polygons are land-cover change candidates and counts are estimates.
 > Validate before use.
 
 Results are cached in Firestore (`pilots/{id}/cache/new_construction`) and rolled

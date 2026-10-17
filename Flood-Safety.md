@@ -1,4 +1,4 @@
-﻿# Flood Safety
+# Flood Safety
 
 General flood-safety guidance. This is educational and does **not** replace official
 instructions. In an emergency, call **112** and follow local authorities.
@@ -8,7 +8,7 @@ instructions. In an emergency, call **112** and follow local authorities.
 
 ## Before a flood
 
-- Know your area's risk â€” check the [home dashboard](Home-Dashboard) and
+- Know your area's risk — check the [home dashboard](Home-Dashboard) and
   [forecast](Flood-Intelligence).
 - Keep an emergency kit: drinking water, food, torch, power bank, basic medicines,
   important documents in a waterproof bag.
@@ -18,7 +18,7 @@ instructions. In an emergency, call **112** and follow local authorities.
 ## During a flood
 
 - Move to higher ground early; don't wait for water to rise.
-- Avoid floodwater â€” it may be contaminated, electrically charged, or hiding hazards.
+- Avoid floodwater — it may be contaminated, electrically charged, or hiding hazards.
 - Switch off electricity at the mains if it's safe to do so.
 - Don't cross flooded bridges or roads.
 - Follow official evacuation orders immediately.
@@ -50,13 +50,13 @@ flowchart LR
 | **1098** | Child helpline |
 
 These are well-known national/state helplines. The app will never invent other
-numbers â€” if you see an unfamiliar number elsewhere, verify it.
+numbers — if you see an unfamiliar number elsewhere, verify it.
 
 ## Using ResQ Bharat safely
 
 - Use the app to **anticipate and understand** risk, not to confirm it's safe to
   travel through water.
-- A "Low" reading is **not** a guarantee â€” local conditions can change quickly.
+- A "Low" reading is **not** a guarantee — local conditions can change quickly.
 - The [AI assistant](Gemini-AI-Help) can answer safety questions in your language.
 
 Next: [Methodology & data quality](Methodology-and-Data-Quality).

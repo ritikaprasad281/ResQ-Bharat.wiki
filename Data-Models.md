@@ -1,4 +1,4 @@
-﻿# Data Models
+# Data Models
 
 ResQ Bharat has no relational database. Durable state lives in **Firestore**
 (document cache + citizen reports) and **Cloud Storage** (pre-rendered imagery).
@@ -48,9 +48,9 @@ flowchart TB
 ```jsonc
 {
   "pilot": "patna | null",
-  "location": "string (1â€“120)",
-  "hazard_type": "string (1â€“60)",
-  "severity": "string (1â€“20)",
+  "location": "string (1–120)",
+  "hazard_type": "string (1–60)",
+  "severity": "string (1–20)",
   "description": "string (<=1000)",
   "reporter_name": "string (<=80)",
   "contact": "string (<=120)",
@@ -77,21 +77,21 @@ Each PNG is served from a stable public URL
 
 Mirrored in `frontend/src/types.ts`. Selected shapes:
 
-- **Pilot** â€” `id`, `name`, `tributary`, `basin?`, `region?`, `coverage?`,
+- **Pilot** — `id`, `name`, `tributary`, `basin?`, `region?`, `coverage?`,
   `bbox`, `center`.
-- **Risk** â€” `probability`, `level`, `susceptibility`, `rainfall`, `model`,
+- **Risk** — `probability`, `level`, `susceptibility`, `rainfall`, `model`,
   `updated_at?`, `sources?`, `methodology?`, `data_quality?`.
-- **Forecast** â€” `series[]`, `horizons[]?`, `peak_72h`, `peak_7d`, `trend`.
-- **Damage** â€” `buildings_exposed`, `population_exposed`, `scenarios{}`.
-- **NewConstruction** â€” estimates + `stages[]`, `candidate_count`, `priority?`,
+- **Forecast** — `series[]`, `horizons[]?`, `peak_72h`, `peak_7d`, `trend`.
+- **Damage** — `buildings_exposed`, `population_exposed`, `scenarios{}`.
+- **NewConstruction** — estimates + `stages[]`, `candidate_count`, `priority?`,
   `geojson`, `disclaimer`.
-- **AgriLoss** â€” measured + estimated areas, loss + ranges, `crops[]`,
+- **AgriLoss** — measured + estimated areas, loss + ranges, `crops[]`,
   `severity`, `sources`, `methodology`, `disclaimer`.
-- **Imagery** â€” `baseline`/`recent` sides with `available`, `url`, `scenes`.
-- **SituationReport** â€” `language`, `generated_at`, `assessed`, `total`,
+- **Imagery** — `baseline`/`recent` sides with `available`, `url`, `scenes`.
+- **SituationReport** — `language`, `generated_at`, `assessed`, `total`,
   `high_or_severe_count`, `report`.
-- **PhotoAssessment** â€” `language`, `location`, `question`, `assessment`.
-- **ZonesGeoJSON** / **ConstructionGeoJSON** â€” GeoJSON `FeatureCollection<Polygon>`
+- **PhotoAssessment** — `language`, `location`, `question`, `assessment`.
+- **ZonesGeoJSON** / **ConstructionGeoJSON** — GeoJSON `FeatureCollection<Polygon>`
   with typed properties.
 
 ## Coverage & validation (in-code registry)

@@ -1,4 +1,4 @@
-﻿# Performance and Reliability
+# Performance and Reliability
 
 The backend is stateless and delegates heavy computation to Earth Engine. To keep
 the UI responsive and resilient, it uses layered caching, parallelism, and
@@ -44,7 +44,7 @@ the last good result immediately.
 
 - `rank_live_risk` scores areas with a `ThreadPoolExecutor` (12 workers).
 - Rollups (`impact`, `agri-loss-summary`) read many Firestore docs in parallel
-  (up to 16 workers) and are **cache-only** â€” they never trigger live compute.
+  (up to 16 workers) and are **cache-only** — they never trigger live compute.
 - Rainfall fetches retry up to 3 times with backoff.
 
 ## Graceful degradation
@@ -59,7 +59,7 @@ the last good result immediately.
 | Gemini model unavailable | Falls back through the model chain |
 
 This "partial results over no results" philosophy means dashboards stay useful
-even when some upstream calls fail â€” with the gaps made explicit.
+even when some upstream calls fail — with the gaps made explicit.
 
 ## Frontend performance
 
